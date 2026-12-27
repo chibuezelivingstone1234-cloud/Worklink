@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -21,25 +22,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Extract project
         run: |
-          unzip main.zip -d project
-
+          unzip -o main.zip -d project
           GRADLE_FILE=$(find project -type f -name gradlew | head -n 1)
 
           if [ -z "$GRADLE_FILE" ]; then
-            echo "ERROR: Gradle wrapper not found in main.zip."
-            echo "Check that main.zip contains an Android Gradle project."
+            echo "ERROR: Gradle wrapper not found."
             exit 1
           fi
 
           PROJECT_DIR=$(dirname "$GRADLE_FILE")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-
-          echo "Found Android project at: $PROJECT_DIR"
 
       - name: Build APK
         run: |
